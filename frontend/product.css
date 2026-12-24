@@ -1,0 +1,299 @@
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #222;
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+nav {
+    background: #172554;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    min-height: 330px;
+    padding: 75px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 550px;
+    color: #dbeafe;
+}
+
+/* ==============================
+   PRODUCT SECTION
+============================== */
+
+section {
+    padding: 55px 8%;
+}
+
+section h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+    color: #172554;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+#product-list > div {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#product-list > div:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+#product-list h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+#product-list p {
+    font-size: 19px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+#product-list button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+}
+
+#product-list button:hover {
+    background: #172554;
+}
+
+/* ==============================
+   SHOPPING CART
+============================== */
+
+#cart {
+    list-style: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#cart li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+#cart li span:first-child {
+    flex: 1;
+    font-weight: 500;
+}
+
+#cart li button {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 13px;
+    font-weight: 600;
+    background: #e5edff;
+    color: #1d4ed8;
+}
+
+#cart li button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+#cart li:last-child {
+    color: #172554;
+    font-size: 19px;
+    border-bottom: none;
+}
+
+/* ==============================
+   CHECKOUT BUTTON
+============================== */
+
+#checkout,
+button[onclick="checkout()"] {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    margin-top: 22px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#checkout:hover,
+button[onclick="checkout()"]:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 35px 6%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #cart li {
+        gap: 8px;
+    }
+}
+
+
+
+
+
+/* PRODUCT IMAGES */
+
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: transform 0.3s ease;
+}
+
+#product-list > div:hover .product-image {
+    transform: scale(1.04);
+}
+
+/* PRODUCT CARD IMAGE SPACING */
+
+#product-list > div {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .product-image {
+        height: 200px;
+    }
+}
